@@ -1,0 +1,9 @@
+{
+  "name": "Spesapp",
+  "short_name": "Spesapp",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07160f",
+  "theme_color": "#07160f"
+}
