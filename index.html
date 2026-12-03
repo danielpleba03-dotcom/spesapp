@@ -111,8 +111,10 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
   #menu .weeknav .field input{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
   #menu .weeknav .iconbtn{flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:42px!important}
   #menu .weeknav .week-alternate-mobile{display:grid!important;place-items:center!important}
-  #menu .weektop>.toolbar{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;margin:8px 0 0!important;gap:7px!important}
-  #menu .weektop>.toolbar #alternate-week,#menu .weektop>.toolbar #week-shopping{display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;height:42px!important;padding:0 8px!important}
+  /* The proposal control lives beside the week selector on phones: never show it twice. */
+  #menu .weektop>.toolbar{display:grid!important;grid-template-columns:1fr!important;width:100%!important;margin:8px 0 0!important;gap:7px!important}
+  #menu .weektop>.toolbar #alternate-week{display:none!important}
+  #menu .weektop>.toolbar #week-shopping{display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;height:42px!important;padding:0 8px!important}
   #menu .weektop>.toolbar #calories-btn{display:none!important}
   #menu .week-alt-label,#menu .week-shop-label{display:inline!important}
   #menu .week-alt-icon,#menu .week-shop-icon{display:none!important}
