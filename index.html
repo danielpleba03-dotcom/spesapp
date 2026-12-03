@@ -36,6 +36,47 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .formrow #clear-shopping-desktop::after{content:'🗑️';font-size:20px}
 @media(max-width:720px){.desktop-calories{display:none!important}}
 </style>
+<!-- Independent final layout layer: kept separate so responsive controls cannot inherit older rules. -->
+<style id="spesapp-layout-final">
+/* Desktop shopping: the bin is an unobtrusive red glyph at the end of the add row. */
+@media (min-width:721px){
+  #shopping .shopping-toolbar{display:none!important}
+  #shopping .formrow{align-items:end!important}
+  #shopping #clear-shopping-desktop{display:grid!important;place-items:center!important;align-self:end!important;width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#ef8179!important;font-size:0!important}
+  #shopping #clear-shopping-desktop::after{content:'🗑';font-size:21px;line-height:1}
+  #menu .desktop-calories{display:grid!important;place-items:center!important}
+}
+
+/* Phone: date and planner actions share one compact, icon-only line. */
+@media (max-width:720px){
+  #menu .weektop{display:grid!important;grid-template-columns:minmax(0,1fr) 81px!important;align-items:center!important;gap:7px!important;flex-wrap:nowrap!important;margin-bottom:10px!important}
+  #menu .weeknav{display:flex!important;width:100%!important;min-width:0!important;justify-content:stretch!important;gap:5px!important}
+  #menu .weeknav .field{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important}
+  #menu .weeknav input{width:100%!important;height:42px!important;padding:9px 6px!important;font-size:13px!important}
+  #menu .weeknav .iconbtn{flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:42px!important;font-size:23px!important}
+  #menu .weektop>.toolbar{display:grid!important;grid-template-columns:38px 38px!important;width:81px!important;margin:0!important;gap:5px!important}
+  #menu .weektop>.toolbar #alternate-week,#menu .weektop>.toolbar #week-shopping{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:42px!important;padding:0!important;font-size:0!important}
+  #menu .week-alt-label,#menu .week-shop-label{display:none!important}
+  #menu .week-alt-icon,#menu .week-shop-icon{display:block!important;font-size:19px!important;line-height:1!important}
+  #menu .weektop>.toolbar #calories-btn,#menu .desktop-calories{display:none!important}
+
+  /* The list is deliberately dense for use while shopping. */
+  #shopping .shopping-toolbar{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:0 0 6px!important;min-height:34px!important}
+  #shopping .shopping-actions{width:auto!important;margin:0!important}
+  #shopping #clear-shopping{display:grid!important;place-items:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border:0!important;background:transparent!important;color:#ef8179!important;font-size:0!important}
+  #shopping #clear-shopping::after{content:'🗑';font-size:17px;line-height:1}
+  #shopping #clear-shopping-desktop{display:none!important}
+  #shopping .group-label{padding:7px 9px 2px!important}
+  #shopping .itemrow{min-height:42px!important;padding:4px 8px!important;gap:5px!important;align-items:center!important}
+  #shopping .itemname{font-size:13px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  #shopping .itemname .sub{display:inline!important;margin:0 0 0 4px!important;font-size:11px!important}
+  #shopping .itemname .sub::before{content:'· '}
+  #shopping .itemrow .stepper{gap:3px!important}
+  #shopping .itemrow .stepper button{width:28px!important;min-width:28px!important;height:31px!important;padding:0!important}
+  #shopping .itemrow .stepper input{width:45px!important;height:31px!important;padding:4px!important;font-size:13px!important}
+  #shopping .itemrow .primarybtn,#shopping .itemrow .dangerbtn{width:31px!important;min-width:31px!important;height:31px!important;padding:0!important;display:grid!important;place-items:center!important}
+}
+</style>
 </head>
 <body>
 <header><div class="topbar"><nav><button class="navbtn" data-section="cookbook">Ricettario</button><button class="navbtn active" data-section="menu">Menu</button><button class="navbtn" data-section="shopping">Spesa</button></nav><button class="top-add hidden" id="menu-calories-mobile" aria-label="Calorie della settimana" title="Calorie della settimana">◉</button><button class="top-add hidden" id="shopping-add" aria-label="Aggiungi prodotto" title="Aggiungi prodotto">＋</button></div></header>
