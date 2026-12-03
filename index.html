@@ -38,11 +38,11 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 </style>
 <!-- Independent final layout layer: kept separate so responsive controls cannot inherit older rules. -->
 <style id="spesapp-layout-final">
-/* Desktop shopping: the bin is an unobtrusive red glyph at the end of the add row. */
+/* Desktop shopping: the bin stays a clear, centred destructive action. */
 @media (min-width:721px){
   #shopping .shopping-toolbar{display:none!important}
   #shopping .formrow{align-items:end!important}
-  #shopping #clear-shopping-desktop{display:grid!important;place-items:center!important;align-self:end!important;width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#ef8179!important;font-size:0!important}
+  #shopping #clear-shopping-desktop{display:grid!important;place-items:center!important;align-self:end!important;width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border:1px solid #86433d!important;background:#321b1c!important;box-shadow:none!important;color:#ffd2d0!important;font-size:0!important}
   #shopping #clear-shopping-desktop::after{content:'🗑';font-size:21px;line-height:1}
   #menu .desktop-calories{display:grid!important;place-items:center!important}
 }
@@ -63,7 +63,7 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
   /* The list is deliberately dense for use while shopping. */
   #shopping .shopping-toolbar{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:0 0 6px!important;min-height:34px!important}
   #shopping .shopping-actions{width:auto!important;margin:0!important}
-  #shopping #clear-shopping{display:grid!important;place-items:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border:0!important;background:transparent!important;color:#ef8179!important;font-size:0!important}
+  #shopping #clear-shopping{display:grid!important;place-items:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border:1px solid #86433d!important;background:#321b1c!important;color:#ffd2d0!important;font-size:0!important}
   #shopping #clear-shopping::after{content:'🗑';font-size:17px;line-height:1}
   #shopping #clear-shopping-desktop{display:none!important}
   #shopping .group-label{padding:7px 9px 2px!important}
