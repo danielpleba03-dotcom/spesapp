@@ -39,6 +39,9 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 <!-- Independent final layout layer: kept separate so responsive controls cannot inherit older rules. -->
 <style id="spesapp-layout-final">
 .week-alternate-mobile{display:none!important}
+/* Icon-only controls share one optical centre instead of relying on font baselines. */
+button.iconbtn,.top-add{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;text-align:center!important}
+button.iconbtn::after,.top-add::after{line-height:1!important}
 /* Shopping rows use a single, deliberate quantity control: tap the number to edit it. */
 #shopping .itemrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto 36px 36px!important;gap:8px!important;min-height:48px!important;padding:6px 10px!important;align-items:center!important}
 #shopping .itemname{min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.18!important}
@@ -46,14 +49,15 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 #shopping .shopping-qty{min-width:44px;height:31px;padding:4px 8px;border:1px solid #376f4d;border-radius:9px;background:#07160f;color:var(--text);font-weight:800;text-align:center}
 #shopping .shopping-unit{min-width:24px;color:var(--muted);font-size:11px;font-weight:850;text-align:center;white-space:nowrap}
 #shopping .itemrow .primarybtn,#shopping .itemrow .dangerbtn{width:36px!important;min-width:36px!important;height:32px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:0!important}
-#shopping .itemrow .primarybtn::after{content:'✓';font-size:16px;line-height:1}
-#shopping .itemrow .dangerbtn::after{content:'×';font-size:19px;line-height:1}
+#shopping .itemrow .primarybtn::after,#shopping .itemrow .dangerbtn::after{display:flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1!important;transform:none!important}
+#shopping .itemrow .primarybtn::after{content:'✓';font-size:16px}
+#shopping .itemrow .dangerbtn::after{content:'×';font-size:19px}
 /* Desktop shopping: the bin stays a clear, centred destructive action. */
 @media (min-width:721px){
   #shopping .shopping-toolbar{display:none!important}
   #shopping .formrow{align-items:end!important}
   #shopping #clear-shopping-desktop{display:grid!important;place-items:center!important;align-self:end!important;width:42px!important;min-width:42px!important;height:42px!important;padding:0!important;border:1px solid #86433d!important;background:#321b1c!important;box-shadow:none!important;color:#ffd2d0!important;font-size:0!important}
-  #shopping #clear-shopping-desktop::after{content:'🗑︎';display:block;font-family:"Segoe UI Symbol",Arial,sans-serif;font-size:20px;line-height:1;transform:translateY(-1px)}
+  #shopping #clear-shopping-desktop::after{content:'🗑︎';display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:"Segoe UI Symbol",Arial,sans-serif;font-size:20px;line-height:1;transform:none}
   #menu .desktop-calories{display:grid!important;place-items:center!important}
   #menu #alternate-week .week-alt-icon,#menu #week-shopping .week-shop-icon{display:none!important}
   #menu #alternate-week .week-alt-label,#menu #week-shopping .week-shop-label{display:inline!important}
@@ -79,7 +83,7 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
   #shopping .shopping-toolbar{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:0 0 6px!important;min-height:34px!important}
   #shopping .shopping-actions{width:auto!important;margin:0!important}
   #shopping #clear-shopping{display:grid!important;place-items:center!important;width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border:1px solid #86433d!important;background:#321b1c!important;color:#ffd2d0!important;font-size:0!important}
-  #shopping #clear-shopping::after{content:'🗑︎';display:block;font-family:"Segoe UI Symbol",Arial,sans-serif;font-size:16px;line-height:1;transform:translateY(-1px)}
+  #shopping #clear-shopping::after{content:'🗑︎';display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:"Segoe UI Symbol",Arial,sans-serif;font-size:16px;line-height:1;transform:none}
   #shopping #clear-shopping-desktop{display:none!important}
   #shopping .group-label{padding:7px 9px 2px!important}
   #shopping .itemrow{min-height:42px!important;padding:4px 8px!important;gap:5px!important;align-items:center!important}
