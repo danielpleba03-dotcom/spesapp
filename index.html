@@ -128,6 +128,24 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
   #menu .weeknav .field::before{font-size:10px;line-height:1;margin:0 0 4px}
 }
 </style>
+<style id="spesapp-week-mobile-repair">
+/* Phone week bar: one compact, stable row with no duplicated proposal button. */
+@media (max-width:720px){
+  #menu .weektop{display:grid!important;grid-template-columns:minmax(0,1fr) 38px!important;align-items:end!important;gap:7px!important;flex-wrap:nowrap!important;margin-bottom:10px!important}
+  #menu .weeknav{display:flex!important;align-items:end!important;width:100%!important;min-width:0!important;gap:5px!important}
+  #menu .weeknav .field{display:block!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;padding:0!important}
+  #menu .weeknav .field::before{content:'Data selezionata'!important;display:block!important;font-size:10px!important;line-height:1!important;margin:0 0 4px!important}
+  #menu .weeknav .field input{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px!important;padding:9px 6px!important;font-size:13px!important}
+  #menu .weeknav .iconbtn{flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:42px!important;padding:0!important;font-size:23px!important}
+  #menu .weeknav .week-alternate-mobile{display:grid!important;place-items:center!important;font-size:19px!important;line-height:1!important;background:linear-gradient(135deg,#237847,#175c38)!important;border-color:#52c985!important;color:#fff!important;box-shadow:inset 0 0 0 1px #0f4328!important}
+  #menu .weektop>.toolbar{display:grid!important;grid-template-columns:38px!important;width:38px!important;min-width:38px!important;margin:0!important;gap:0!important}
+  #menu .weektop>.toolbar #alternate-week{display:none!important}
+  #menu .weektop>.toolbar #week-shopping{display:grid!important;place-items:center!important;width:38px!important;min-width:38px!important;height:42px!important;padding:0!important;font-size:0!important;background:linear-gradient(135deg,#237847,#175c38)!important;border-color:#52c985!important;color:#fff!important;box-shadow:inset 0 0 0 1px #0f4328!important}
+  #menu .weektop>.toolbar #calories-btn,#menu .desktop-calories{display:none!important}
+  #menu .week-alt-label,#menu .week-shop-label{display:none!important}
+  #menu .week-alt-icon,#menu .week-shop-icon{display:block!important;font-size:19px!important;line-height:1!important}
+}
+</style>
 </head>
 <body>
 <header><div class="topbar"><nav><button class="navbtn" data-section="cookbook">Ricettario</button><button class="navbtn active" data-section="menu">Menu</button><button class="navbtn" data-section="shopping">Spesa</button></nav><button class="top-add hidden" id="menu-calories-mobile" aria-label="Calorie della settimana" title="Calorie della settimana">◉</button><button class="top-add hidden" id="shopping-add" aria-label="Aggiungi prodotto" title="Aggiungi prodotto">＋</button></div></header>
