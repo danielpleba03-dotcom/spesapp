@@ -177,7 +177,7 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
     grid-template-columns:minmax(0,1fr) 46px!important;
     grid-template-areas:"nav add"!important;
     align-items:center!important;
-    gap:8px!important;
+    gap:10px!important;
     width:100%!important;
     overflow:hidden!important;
   }
@@ -269,8 +269,9 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
   }
   #menu .weeknav .field{
     grid-area:date!important;grid-column:auto!important;grid-row:auto!important;
-    display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
-    margin:0!important;overflow:visible!important;
+    display:block!important;width:calc(100% - 8px)!important;min-width:0!important;
+    max-width:calc(100% - 8px)!important;justify-self:center!important;
+    margin:0!important;overflow:hidden!important;
   }
   #menu #next-week{
     grid-area:next!important;grid-column:auto!important;grid-row:auto!important;
