@@ -234,32 +234,53 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
 @media(max-width:520px){.ingredient-editor-row{grid-template-columns:minmax(0,1fr) 62px 58px 36px;gap:5px}.ingredient-editor-row .ingredient-remove{width:36px;min-width:36px}}
 </style>
 <style id="week-navigation-input-fit">
-/* Su telefono la data non deve mai coprire freccia destra o pulsante +. */
+/* Riga mobile della settimana: cinque celle simmetriche, nessun bordo tagliato. */
 @media (max-width:720px){
   #menu .weektop{
-    display:flex!important;
+    display:grid!important;
+    grid-template-columns:42px 42px minmax(0,1fr) 42px 42px!important;
+    grid-template-areas:"alternate previous date next add"!important;
     align-items:center!important;
     gap:8px!important;
+    width:100%!important;
     min-width:0!important;
     overflow:visible!important;
   }
   #menu .weeknav{
-    display:grid!important;
-    grid-template-columns:38px 38px minmax(0,1fr) 38px!important;
-    flex:1 1 0!important;
+    display:contents!important;
+    grid-area:auto!important;
     width:auto!important;
     min-width:0!important;
     overflow:visible!important;
   }
+  #menu .weeknav .week-alternate-mobile{
+    grid-area:alternate!important;grid-column:auto!important;grid-row:auto!important;
+    width:42px!important;min-width:42px!important;height:42px!important;margin:0!important;
+  }
+  #menu #prev-week{
+    grid-area:previous!important;grid-column:auto!important;grid-row:auto!important;
+    width:42px!important;min-width:42px!important;height:42px!important;margin:0!important;
+  }
   #menu .weektop>.toolbar{
+    grid-area:add!important;
     display:block!important;
-    flex:0 0 46px!important;
-    width:46px!important;
-    min-width:46px!important;
+    width:42px!important;min-width:42px!important;height:42px!important;
+    margin:0!important;overflow:visible!important;
   }
   #menu .weeknav .field{
-    min-width:0!important;
-    overflow:hidden!important;
+    grid-area:date!important;grid-column:auto!important;grid-row:auto!important;
+    display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+    margin:0!important;overflow:visible!important;
+  }
+  #menu #next-week{
+    grid-area:next!important;grid-column:auto!important;grid-row:auto!important;
+    width:42px!important;min-width:42px!important;height:42px!important;
+    margin:0!important;position:static!important;z-index:auto!important;
+  }
+  #menu .weektop>.toolbar #week-shopping{
+    display:grid!important;place-items:center!important;
+    width:42px!important;min-width:42px!important;height:42px!important;
+    margin:0!important;padding:0!important;
   }
   #menu #week-date{
     display:block!important;
@@ -267,12 +288,17 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
     min-width:0!important;
     max-width:100%!important;
     box-sizing:border-box!important;
+    height:42px!important;
+    border-radius:16px!important;
     padding:0 6px!important;
+    text-align:center!important;
     font-size:14px!important;
+    line-height:42px!important;
   }
   #menu #week-date::-webkit-calendar-picker-indicator{display:none!important}
   #menu #week-date::-webkit-datetime-edit,
   #menu #week-date::-webkit-datetime-edit-fields-wrapper{padding:0!important}
+  #menu .weeknav .field::before{display:none!important}
 }
 </style>
 </head>
