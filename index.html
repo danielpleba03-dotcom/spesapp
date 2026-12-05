@@ -233,6 +233,48 @@ button.iconbtn,.top-add{display:inline-flex;align-items:center;justify-content:c
 .ingredient-editor-row .ingredient-remove{display:grid;place-items:center;width:38px;min-width:38px;height:42px;padding:0}
 @media(max-width:520px){.ingredient-editor-row{grid-template-columns:minmax(0,1fr) 62px 58px 36px;gap:5px}.ingredient-editor-row .ingredient-remove{width:36px;min-width:36px}}
 </style>
+<style id="week-navigation-input-fit">
+/* Su telefono la data non deve mai coprire freccia destra o pulsante +. */
+@media (max-width:720px){
+  #menu .weektop{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  #menu .weeknav{
+    display:grid!important;
+    grid-template-columns:38px 38px minmax(0,1fr) 38px!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  #menu .weektop>.toolbar{
+    display:block!important;
+    flex:0 0 46px!important;
+    width:46px!important;
+    min-width:46px!important;
+  }
+  #menu .weeknav .field{
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  #menu #week-date{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    padding:0 6px!important;
+    font-size:14px!important;
+  }
+  #menu #week-date::-webkit-calendar-picker-indicator{display:none!important}
+  #menu #week-date::-webkit-datetime-edit,
+  #menu #week-date::-webkit-datetime-edit-fields-wrapper{padding:0!important}
+}
+</style>
 </head>
 <body>
 <header><div class="topbar"><nav><button class="navbtn" data-section="cookbook">Ricettario</button><button class="navbtn active" data-section="menu">Menu</button><button class="navbtn" data-section="shopping">Spesa</button></nav><button class="top-add hidden" id="menu-calories-mobile" aria-label="Calorie della settimana" title="Calorie della settimana">◉</button><button class="top-add hidden" id="cookbook-add" aria-label="Aggiungi ricetta" title="Aggiungi ricetta">＋</button><button class="top-add hidden" id="shopping-add" aria-label="Aggiungi prodotto" title="Aggiungi prodotto">＋</button></div></header>
